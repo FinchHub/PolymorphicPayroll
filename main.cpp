@@ -10,6 +10,9 @@
 #include <vector>
 #include "Employee.h"
 
+// Bad practice, use Cmake.
+#include "Employee.cpp"
+
 int main() {
     std::ifstream input("employees.txt");
     if (!input) {
@@ -31,19 +34,31 @@ int main() {
 
         if(!(inputStr >> type >> id >> name)) {
             std::cerr << "ERROR: Line " << lineNum << " is invalid.\n";
-            return 1;
+            continue;
         }
 
         if (type == "Salaried") {
-
+            double monthlySalary;
+            if (!(inputStr >> monthlySalary)) {
+                std::cerr << "ERROR: line " << lineNum << " is missing Salary.\n";
+                continue;
+            }
         }
         else if (type == "Hourly") {
-
+            double hourlyRate;
+            int hoursWorked;
+            if (!(inputStr >> hourlyRate >> hoursWorked)) {
+                std::cerr << "ERROR: Line " << lineNum << " is missing hourly rate info.\n";
+                continue;
+            }
         }
         else if (type == "Commission") {
-
+            double baseSalary, salesAmount, commissionRate;
+            if (!(inputStr >> baseSalary >> salesAmount >> commissionRate)) {
+                std::cerr << "ERROR: Line " << lineNum << " is missing commission info.\n";
+                continue;
+            }
         }
-
     }
 }
 
