@@ -64,5 +64,9 @@ int main() {
         }
     }
 
+    for (auto emp : employees) {
+        emp->displayInfo();
+    }
+
 }
 

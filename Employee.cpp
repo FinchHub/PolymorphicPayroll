@@ -64,6 +64,6 @@ void CommissionEmployee::displayInfo() const {
               << ", Type: Commission"
               << ", Base Salary: $" << baseSalary
               << ", Sales: $" << salesAmount
-              << ", Commission Rate: " << commissionRate << "%"
+              << ", Commission Rate: " << (commissionRate * 100) << "%"
               << ", Salary: $" << salary << std::endl;
 }
