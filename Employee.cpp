@@ -5,8 +5,6 @@
 // Employee base class definitions
 Employee::Employee(std::string name, int id) : name(name), id(id) { }
 
-double Employee::calculateSalary() const { }
-
 void Employee::displayInfo() const {
     std::cout << "ID: " << id << ", Name: " << name;
 }
@@ -17,7 +15,14 @@ SalariedEmployee::SalariedEmployee(std::string name, int id, double monthlySalar
 
 double SalariedEmployee::calculateSalary() const {
     return monthlySalary;
-};
+}
+
+void SalariedEmployee::displayInfo() const {
+    std::cout << "ID: " << id
+              << ", Name: " << name
+              << ", Type: Salaried"
+              << ", Monthly Salary: " << monthlySalary << std::endl;
+}
 
 
 // Hourly Employee
@@ -27,6 +32,18 @@ double HourlyEmployee::calculateSalary() const {
     return hourlyRate * hoursWorked;
 }
 
+void HourlyEmployee::displayInfo() const {
+    double salary = HourlyEmployee::calculateSalary();
+
+
+    std::cout << "ID: " << id
+              << ", Name: " << name
+              << ", Type: Hourly"
+              << ", Hours Worked: " << hoursWorked
+              << ", Hourly Rate: $" << hourlyRate
+              << ", Salary: $" << salary << std::endl;
+}
+
 // Commissioned Employee
 CommissionEmployee::CommissionEmployee(std::string name, int id, double baseSalary, double salesAmount, double commissionRate) : Employee(name, id), baseSalary(baseSalary), salesAmount(salesAmount), commissionRate(commissionRate) { }
 
@@ -34,3 +51,14 @@ double CommissionEmployee::calculateSalary() const {
     return baseSalary + (salesAmount * commissionRate);
 }
 
+void CommissionEmployee::displayInfo() const {
+    double salary = CommissionEmployee::calculateSalary(); 
+
+    std::cout << "ID: " << id
+              << ", Name: " << name
+              << ", Type: Commission"
+              << ", Base Salary: $" << baseSalary
+              << ", Sales: $" << salesAmount
+              << ", Commission Rate: " << commissionRate << "%"
+              << ", Salary: $" << salary << std::endl;
+}
