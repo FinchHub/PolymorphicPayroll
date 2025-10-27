@@ -1,6 +1,6 @@
-// AI DISCLAIMER: AI was used to walk me through a lot of this,
-// since this entire topic has been pretty rough for my comprehension.
-// However, every line of code was written by myself.
+// AI DISCLAIMER: AI was used to walk me through a lot of this WITHOUT
+// giving me the code directly, since this entire topic has been pretty
+// rough for my comprehension. Every line of code was written by myself.
 //
 // Name: Chance Crosson
 
@@ -17,6 +17,9 @@ int main() {
         return 1;
     }
 
-    
+    //Employee* KEEPS TYPE INFO
+    std::vector<Employee*> employees; 
+    std::string line;
+    int lineNum = 0;
 }
 
