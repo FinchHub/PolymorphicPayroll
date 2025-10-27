@@ -1,8 +1,3 @@
-// =====================================================================
-// REMEMBER TO COME BACK AND USE STD::FIXED AND STD::SETPRECISION(2)!!!!
-// =====================================================================
-
-
 #include <iostream>
 #include <iomanip>
 #include "Employee.h"
@@ -25,6 +20,7 @@ double SalariedEmployee::calculateSalary() const {
 
 void SalariedEmployee::displayInfo() const {
     double salary = SalariedEmployee::calculateSalary();
+    std::cout << std::fixed << std::setprecision(2);
 
     std::cout << "ID: " << id
               << ", Name: " << name
@@ -42,7 +38,7 @@ double HourlyEmployee::calculateSalary() const {
 
 void HourlyEmployee::displayInfo() const {
     double salary = HourlyEmployee::calculateSalary();
-
+    std::cout << std::fixed << std::setprecision(2);
 
     std::cout << "ID: " << id
               << ", Name: " << name
@@ -61,6 +57,7 @@ double CommissionEmployee::calculateSalary() const {
 
 void CommissionEmployee::displayInfo() const {
     double salary = CommissionEmployee::calculateSalary(); 
+    std::cout << std::fixed << std::setprecision(2);
 
     std::cout << "ID: " << id
               << ", Name: " << name
