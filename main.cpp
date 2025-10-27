@@ -21,5 +21,29 @@ int main() {
     std::vector<Employee*> employees; 
     std::string line;
     int lineNum = 0;
+
+    while (std::getline(input, line)) {
+        lineNum++;
+        std::istringstream inputStr(line);
+
+        std::string type, name;
+        int id;
+
+        if(!(inputStr >> type >> id >> name)) {
+            std::cerr << "ERROR: Line " << lineNum << " is invalid.\n";
+            return 1;
+        }
+
+        if (type == "Salaried") {
+
+        }
+        else if (type == "Hourly") {
+
+        }
+        else if (type == "Commission") {
+
+        }
+
+    }
 }
 
