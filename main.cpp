@@ -64,9 +64,14 @@ int main() {
         }
     }
 
+
     for (auto emp : employees) {
         emp->displayInfo();
     }
 
+    for (auto emp: employees) {
+        delete emp;
+    }
+    employees.clear();
 }
 
