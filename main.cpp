@@ -43,6 +43,7 @@ int main() {
                 std::cerr << "ERROR: line " << lineNum << " is missing Salary.\n";
                 continue;
             }
+            employees.push_back(new SalariedEmployee(name, id, monthlySalary));
         }
         else if (type == "Hourly") {
             double hourlyRate;
@@ -51,6 +52,7 @@ int main() {
                 std::cerr << "ERROR: Line " << lineNum << " is missing hourly rate info.\n";
                 continue;
             }
+            employees.push_back(new HourlyEmployee(name, id, hourlyRate, hoursWorked));
         }
         else if (type == "Commission") {
             double baseSalary, salesAmount, commissionRate;
@@ -58,7 +60,9 @@ int main() {
                 std::cerr << "ERROR: Line " << lineNum << " is missing commission info.\n";
                 continue;
             }
+            employees.push_back(new CommissionEmployee(name, id, baseSalary, salesAmount, commissionRate));
         }
     }
+
 }
 

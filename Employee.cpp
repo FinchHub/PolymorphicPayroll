@@ -24,10 +24,12 @@ double SalariedEmployee::calculateSalary() const {
 }
 
 void SalariedEmployee::displayInfo() const {
+    double salary = SalariedEmployee::calculateSalary();
+
     std::cout << "ID: " << id
               << ", Name: " << name
               << ", Type: Salaried"
-              << ", Monthly Salary: " << monthlySalary << std::endl;
+              << ", Monthly Salary: " << salary << std::endl;
 }
 
 
