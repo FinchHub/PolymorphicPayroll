@@ -1,4 +1,10 @@
+// =====================================================================
+// REMEMBER TO COME BACK AND USE STD::FIXED AND STD::SETPRECISION(2)!!!!
+// =====================================================================
+
+
 #include <iostream>
+#include <iomanip>
 #include "Employee.h"
 
 
