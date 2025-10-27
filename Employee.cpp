@@ -8,5 +8,5 @@ double Employee::calculateSalary() const {
 }
 
 void Employee::displayInfo() const {
-
+    std::cout << "ID: " << id << ", Name: " << name;
 }
